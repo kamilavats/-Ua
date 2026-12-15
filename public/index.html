@@ -126,6 +126,10 @@ footer a:hover { color: white; text-decoration: underline; }
 
 </style>
 <style>.youtube-frame{width:100%;min-width:0;max-width:100%}.youtube-preview,.youtube-player{min-width:0}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
 <link rel="stylesheet" href="assets/course.css">
 </head>
 <body class="bg-white text-ink font-body">
@@ -149,7 +153,7 @@ footer a:hover { color: white; text-decoration: underline; }
     <div id="searchPanel" hidden class="shell px-4 pb-4"><form id="searchForm" role="search" class="flex flex-wrap gap-2"><label for="search" class="sr-only">Пошук за назвою</label><input id="search" type="search" placeholder="Пошук за назвою або категорією" class="field flex-1 min-w-0"><button class="button primary" type="submit">Знайти</button></form></div>
     <aside id="cartPanel" hidden class="absolute right-4 top-full bg-white shadow-xl border border-line rounded-xl p-5 w-[min(350px,calc(100%-2rem))]" aria-label="Кошик"><h2 class="font-bold text-lg">Ваш кошик</h2><p id="cartStatus" class="my-3" role="status">Кошик порожній</p><ul id="cartItems" class="grid gap-2"></ul><button id="clearCart" class="button outline mt-3 w-full" type="button">Очистити кошик</button></aside>
   </header>
-  <main id="main"><nav aria-label="Додаткові функції" class="course-nav shell px-4 md:px-6"><a href="#feedback">Звернення</a></nav>
+  <main id="main"><nav aria-label="Додаткові функції" class="course-nav shell px-4 md:px-6"><a href="#feedback">Звернення</a><a href="#collection-gallery">Галерея</a></nav>
     <section class="hero relative overflow-hidden bg-cloud" aria-labelledby="heroTitle">
       <div class="shell grid grid-cols-1 lg:grid-cols-2 items-center min-h-[600px] gap-0 px-4 md:px-6">
         <div class="relative z-10 py-10 md:py-16 lg:pr-8">
@@ -235,6 +239,11 @@ footer a:hover { color: white; text-decoration: underline; }
   <dialog id="feedback-success" class="course-dialog" aria-labelledby="fb-success-title"><h2 id="fb-success-title">Звернення перевірено</h2><p>Поля пройшли клієнтську валідацію. Це демонстрація надсилання.</p><form method="dialog"><button class="button primary" autofocus>Готово</button></form></dialog>
 </section>
 
+<section id="collection-gallery" class="shell px-4 md:px-6 py-14 md:py-20" aria-labelledby="gallery-title"><div class="section-heading"><p class="eyebrow">Колекція</p><h2 id="gallery-title">Вироби та майстерня</h2><p>Відкрийте зображення, щоб роздивитися деталі.</p></div><div id="collection-swiper" class="swiper course-gallery"><div class="swiper-wrapper course-gallery-track"><div class="swiper-slide"><a href="assets/gallery/suit.jpg" data-fancybox="brandua" data-caption="Лляний костюм"><img src="assets/gallery/suit.jpg" width="1080" height="720" alt="Теракотовий жакет і штани" loading="lazy" decoding="async"></a><p>Лляний костюм</p></div>
+<div class="swiper-slide"><a href="assets/gallery/coat.jpg" data-fancybox="brandua" data-caption="Пальто-кокон"><img src="assets/gallery/coat.jpg" width="1080" height="720" alt="Графітове вовняне пальто" loading="lazy" decoding="async"></a><p>Пальто-кокон</p></div>
+<div class="swiper-slide"><a href="assets/gallery/shirt.jpg" data-fancybox="brandua" data-caption="Бавовняна сорочка"><img src="assets/gallery/shirt.jpg" width="1080" height="720" alt="Сорочка молочного кольору" loading="lazy" decoding="async"></a><p>Бавовняна сорочка</p></div>
+<div class="swiper-slide"><a href="assets/gallery/atelier.jpg" data-fancybox="brandua" data-caption="Український крафт"><img src="assets/gallery/atelier.jpg" width="1080" height="720" alt="Робота з тканиною у майстерні" loading="lazy" decoding="async"></a><p>Український крафт</p></div>
+<div class="swiper-slide"><a href="assets/gallery/campaign.jpg" data-fancybox="brandua" data-caption="Колекція БрендUa"><img src="assets/gallery/campaign.jpg" width="1080" height="720" alt="Образ з колекції БрендUa серед соняшників" loading="lazy" decoding="async"></a><p>Колекція БрендUa</p></div></div><div class="course-gallery-controls"><button class="button outline" type="button" data-prev>Назад</button><button class="button outline" type="button" data-next>Далі</button><button class="button outline" type="button" data-autoplay>Автогортання</button><div class="swiper-pagination course-gallery-dots"></div></div></div><dialog id="gallery-fallback" class="course-dialog course-lightbox" aria-label="Галерея колекції"><figure><img alt=""><figcaption></figcaption></figure><div class="course-gallery-controls"><button class="button outline" type="button" data-lightbox-prev>Назад</button><button class="button outline" type="button" data-lightbox-next>Далі</button><form method="dialog"><button class="button primary">Закрити</button></form></div></dialog></section>
 </main>
   <footer id="delivery" class="bg-ink text-white py-12"><div class="shell px-4 md:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"><div><h2 class="font-display font-bold text-2xl">Бренд<span class="text-clay">Ua</span></h2><p class="text-slate-300 mt-3">Локальна авторська мода з цифровим підбором розміру. Виготовлено в Україні.</p></div><div><h2 class="font-bold text-lg mb-3">Каталог</h2><ul class="grid gap-3 text-slate-300"><li><a href="#catalog" data-filter="Костюми">Костюми</a></li><li><a href="#catalog" data-filter="Пальта">Пальта</a></li><li><a href="#catalog" data-filter="Сорочки">Сорочки</a></li></ul></div><div><h2 class="font-bold text-lg mb-3">Клієнтам</h2><ul class="grid gap-3 text-slate-300"><li><a href="#calculator">AI Помічник</a></li><li>Доставка Новою Поштою</li><li>Безкоштовний обмін розміру</li><li>Київ / Львів, Україна</li></ul></div><div><h2 class="font-bold text-lg mb-3">Будьте в курсі</h2><form id="subscribeForm"><label for="email" class="text-slate-300">Електронна пошта</label><input class="field mt-2" type="email" id="email" required placeholder="name@example.com"><button type="submit" class="button accent w-full mt-3">Підписатися</button><p id="subscribeStatus" role="status" class="mt-2 text-sm"></p></form></div></div><div class="shell px-4 md:px-6 mt-10 pt-5 border-t border-slate-600 text-sm text-slate-300">© 2026 БрендUa. Студентський проєкт НУ «Львівська політехніка».</div></footer>
 <script>
@@ -334,5 +343,6 @@ document.querySelectorAll('.product-photo-panel').forEach(panel => {
 
 </script>
 <script defer src="assets/feedback.js"></script>
+<script defer src="assets/gallery.js"></script>
 </body>
 </html>
