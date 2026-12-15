@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>БрендUa — український одяг з AI-підбором розміру</title>
+  <meta name="description" content="Український авторський одяг, персональний підбір розміру та безкоштовний обмін.">
+  <link rel="stylesheet" href="style-e59abdb172adf6.css">
+  <link rel="stylesheet" href="style-557a7764f05be4.css">
+  
+<link rel="stylesheet" href="style-2ea739e57a6810.css">
+<link rel="stylesheet" href="style-fdf5308e159040.css">
+<link rel="stylesheet" href="style-cfc0db0414c993.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
+<link rel="stylesheet" href="assets/course.css">
+<link rel="preload" as="image" href="assets/image-b167d3ff9d20d9.webp" fetchpriority="high">
+<link rel="icon" type="image/svg+xml" href="assets/image-490d5b1d5279da.svg">
+</head>
+<body class="bg-white text-ink font-body">
+  <a class="skip-link" href="#main">До основного вмісту</a>
+  <aside aria-label="Оголошення" class="bg-ink text-white text-center py-2 px-4 text-sm">Український крафт без ризику промаху: <strong class="text-clay">AI Size Assistant</strong> гарантує безкоштовний обмін розміру</aside>
+  <header class="sticky top-0 z-50 bg-white border-b border-line shadow-sm">
+    <div class="shell flex min-h-20 items-center justify-between gap-3 px-4 md:px-6">
+      <a href="#main" class="shrink-0" aria-label="БрендUa — головна"><img src="assets/image-490d5b1d5279da.svg" alt="БрендUa" class="w-36 sm:w-44 h-auto" width="930" height="315"></a>
+      <nav aria-label="Основна навігація" class="hidden lg:flex items-center gap-6 font-semibold text-sm">
+        <details class="relative dropdown"><summary class="cursor-pointer min-h-11 flex items-center gap-2 hover:text-blue-700">Каталог <span aria-hidden="true">⌄</span></summary><ul class="absolute bg-white rounded-xl shadow-lg border border-line p-2 w-52"><li><a href="#catalog" class="block p-3 hover:bg-cloud rounded-lg">Усі товари</a></li><li><a href="#catalog" data-filter="Костюми" class="block p-3 hover:bg-cloud rounded-lg">Костюми</a></li><li><a href="#catalog" data-filter="Сорочки" class="block p-3 hover:bg-cloud rounded-lg">Сорочки</a></li><li><a href="#catalog" data-filter="Пальта" class="block p-3 hover:bg-cloud rounded-lg">Пальта</a></li></ul></details>
+        <a href="#about" class="hover:text-blue-700">Про бренд</a><a href="#calculator" class="hover:text-blue-700">AI Помічник</a><a href="#delivery" class="hover:text-blue-700">Доставка й обмін</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="searchToggle" type="button" class="icon-btn" aria-label="Пошук товарів" aria-controls="searchPanel" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button>
+        <button id="cartToggle" type="button" class="icon-btn relative" aria-label="Кошик, 0" aria-controls="cartPanel" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h2l3 13h11l3-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg><span id="cartCount" class="absolute -top-1 -right-1 rounded-full bg-ink text-white text-xs min-w-5 h-5 grid place-items-center">0</span></button>
+        <a class="button primary hidden sm:inline-flex" href="#calculator">Мій розмір</a>
+        <button id="menuToggle" type="button" class="icon-btn lg:hidden" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileMenu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+    <nav id="mobileMenu" hidden class="lg:hidden border-t border-line px-4 py-3" aria-label="Мобільна навігація"><details><summary class="py-3 cursor-pointer font-semibold">Каталог</summary><div class="pl-4 grid"><a class="py-3" href="#catalog">Усі товари</a><a class="py-3" href="#catalog" data-filter="Костюми">Костюми</a><a class="py-3" href="#catalog" data-filter="Сорочки">Сорочки</a><a class="py-3" href="#catalog" data-filter="Пальта">Пальта</a></div></details><a class="block py-3" href="#about">Про бренд</a><a class="block py-3" href="#calculator">AI Помічник</a><a class="block py-3" href="#delivery">Доставка й обмін</a></nav>
+    <div id="searchPanel" hidden class="shell px-4 pb-4"><form id="searchForm" role="search" class="flex flex-wrap gap-2"><label for="search" class="sr-only">Пошук за назвою</label><input id="search" type="search" placeholder="Пошук за назвою або категорією" class="field flex-1 min-w-0"><button class="button primary" type="submit">Знайти</button></form></div>
+    <aside id="cartPanel" hidden class="absolute right-4 top-full bg-white shadow-xl border border-line rounded-xl p-5 w-[min(350px,calc(100%-2rem))]" aria-label="Кошик"><h2 class="font-bold text-lg">Ваш кошик</h2><p id="cartStatus" class="my-3" role="status">Кошик порожній</p><ul id="cartItems" class="grid gap-2"></ul><button id="clearCart" class="button outline mt-3 w-full" type="button">Очистити кошик</button></aside>
+  </header>
+  <main id="main"><nav aria-label="Додаткові функції" class="course-nav shell px-4 md:px-6"><a href="#feedback">Звернення</a><a href="#collection-gallery">Галерея</a><a href="#estimate">Кошторис</a></nav>
+    <section class="hero relative overflow-hidden bg-cloud" aria-labelledby="heroTitle">
+      <div class="shell grid grid-cols-1 lg:grid-cols-2 items-center min-h-[600px] gap-0 px-4 md:px-6">
+        <div class="relative z-10 py-10 md:py-16 lg:pr-8">
+          <p class="eyebrow mb-5">AI SIZE &amp; FIT COUTURE · MADE IN UKRAINE</p>
+          <h1 id="heroTitle" class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.3rem] leading-[1.12] mb-5">Український стиль, що сідає ідеально з першого разу</h1>
+          <p class="text-muted text-base md:text-lg max-w-xl mb-7">Забудьте про сумніви та повернення. Наш персональний AI-помічник підбере розмір авторського одягу всього за 30 секунд.</p>
+          <div class="flex flex-col sm:flex-row gap-3 mb-8"><a class="button primary w-full sm:w-auto" href="#calculator">Підібрати мій розмір</a><a class="button outline w-full sm:w-auto" href="#catalog">Переглянути колекцію</a></div>
+          <div class="grid grid-cols-3 gap-3 border-t border-line pt-5"><div class="hero-stat"><strong class="stat">95%</strong><p class="text-xs sm:text-sm text-muted">Точність підбору</p></div><div class="hero-stat"><strong class="stat">0 грн</strong><p class="text-xs sm:text-sm text-muted">Безкоштовний обмін</p></div><div class="hero-stat"><strong class="stat">24 год</strong><p class="text-xs sm:text-sm text-muted">Швидка доставка</p></div></div>
+        </div>
+        <figure class="hero-media relative overflow-hidden rounded-2xl lg:rounded-none mb-6 lg:mb-0" aria-label="Відеобанер із моделлю у вишитому костюмі"><video id="heroVideo" class="hero-video w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="assets/image-b167d3ff9d20d9.webp"><source src="assets/video-c28657e047ca2a.webm" type="video/webm"><source src="assets/video-412496b5def011.mp4" type="video/mp4"></video><button id="videoToggle" class="absolute bottom-3 right-3 button primary text-sm" type="button" aria-label="Відтворити відео">Відтворити</button></figure>
+      </div>
+    </section>
+    <section class="shell px-4 md:px-6 py-14 md:py-20" aria-labelledby="benefitsTitle"><div class="section-heading"><p class="eyebrow">Чому обирають БрендUa</p><h2 id="benefitsTitle">Технології майбутнього для українського крафту</h2><p>Українська майстерність і точний цифровий підбір розміру.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="card p-6 md:p-8"><img src="assets/image-0af9a39c026da3.svg" alt="" width="48" height="48" loading="lazy"><h3 class="font-bold text-xl mt-5 mb-2">AI Size Assistant</h3><p class="text-muted">Враховує індивідуальні параметри та бажану посадку, рекомендуючи розмір.</p></article>
+      <article class="card p-6 md:p-8"><img src="assets/image-d79e4282373b87.svg" alt="" width="48" height="48" loading="lazy"><h3 class="font-bold text-xl mt-5 mb-2">100% Made in Ukraine</h3><p class="text-muted">Натуральні матеріали, авторські лекала та етичне пошиття в Україні.</p></article>
+      <article class="card p-6 md:p-8"><img src="assets/image-6d3c6f00a25221.svg" alt="" width="48" height="48" loading="lazy"><h3 class="font-bold text-xl mt-5 mb-2">Безкоштовний обмін</h3><p class="text-muted">Якщо річ не сяде ідеально, замінимо її на суміжний розмір.</p></article>
+    </div></section>
+    <section id="calculator" class="shell px-4 md:px-6 pb-14"><div class="bg-ink text-white rounded-2xl p-5 md:p-10 lg:p-14"><h2 class="font-display text-3xl md:text-4xl font-bold mb-3">Калькулятор персонального підбору розміру</h2><p class="text-slate-300 mb-6">Введіть базові параметри для демонстраційної рекомендації.</p><form id="sizeForm"><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><label>Ваш зріст (см)<input class="field mt-2" id="height" type="number" min="100" max="230" value="172" required></label><label>Ваша вага (кг)<input class="field mt-2" id="weight" type="number" min="25" max="200" value="64" required></label><label>Бажана посадка<select class="field mt-2" id="fit"><option value="regular">Класична</option><option value="oversized" selected>Oversized (Вільна)</option><option value="slim">Приталена</option></select></label></div><button class="button accent mt-5 w-full md:w-auto" type="submit">Розрахувати мій розмір ШІ</button></form><output id="sizeResult" class="block mt-5 text-lg" aria-live="polite"></output></div></section>
+    <section id="catalog" class="bg-cloud py-14 md:py-20"><div class="shell px-4 md:px-6"><div class="section-heading"><p class="eyebrow">Колекція 2026</p><h2>Бестселери авторського пошиття</h2><p>Обирайте речі, адаптовані до вашого розмірного профілю.</p></div><p id="searchStatus" role="status" class="text-muted mb-4" hidden></p><div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="card overflow-hidden" data-category="Костюми" data-name="Костюм оверсайз із натурального льону"><div class="product-photo-panel">
+  <div class="product-flip">
+    <figure class="product-front" aria-hidden="false"><img src="assets/image-7ab98029d34141.webp" alt="Теракотовий лляний жакет і штани на світлому тлі" width="1080" height="720" loading="lazy" decoding="async"></figure>
+    <div class="product-back" id="details-linen-suit" aria-hidden="true">
+      <dl><dt>Склад</dt><dd>Органічний льон</dd><dt>Колір</dt><dd>Теракотовий</dd><dt>Крій</dt><dd>Оверсайз</dd></dl>
+      <table class="product-sizes"><caption>Орієнтовна сітка за мірками тіла</caption><thead><tr><th scope="col">Розмір</th><th scope="col">Груди / талія, см</th></tr></thead><tbody><tr><th scope="row">S</th><td>84–88 / 66–70</td></tr><tr><th scope="row">M</th><td>89–94 / 71–76</td></tr><tr><th scope="row">L</th><td>95–100 / 77–82</td></tr><tr><th scope="row">XL</th><td>101–106 / 83–88</td></tr></tbody></table>
+    </div>
+  </div>
+  <button class="product-flip-toggle" type="button" aria-controls="details-linen-suit" aria-expanded="false"><span>Деталі товару</span></button>
+</div><div class="p-5"><p class="eyebrow">Костюми та піджаки</p><h3 class="font-bold text-xl my-2">Костюм оверсайз із натурального льону</h3><p class="text-muted mb-4">Теракотовий · органічний льон</p><strong class="text-2xl">3 800 грн</strong><button class="button primary w-full mt-4 add-cart" type="button" data-price="3800">Додати в кошик</button></div></article>
+      <article class="card overflow-hidden" data-category="Пальта" data-name="Пальто-кокон із преміальної вовни"><div class="product-photo-panel">
+  <div class="product-flip">
+    <figure class="product-front" aria-hidden="false"><img src="assets/image-975bdb1c7bbef2.webp" alt="Графітове пальто-кокон на світлому тлі" width="1080" height="720" loading="lazy" decoding="async"></figure>
+    <div class="product-back" id="details-wool-coat" aria-hidden="true">
+      <dl><dt>Склад</dt><dd>Вовна та кашемір</dd><dt>Колір</dt><dd>Графітовий</dd><dt>Крій</dt><dd>Кокон</dd></dl>
+      <table class="product-sizes"><caption>Орієнтовна сітка за мірками тіла</caption><thead><tr><th scope="col">Розмір</th><th scope="col">Обхват грудей, см</th></tr></thead><tbody><tr><th scope="row">S</th><td>84–88</td></tr><tr><th scope="row">M</th><td>89–94</td></tr><tr><th scope="row">L</th><td>95–100</td></tr><tr><th scope="row">XL</th><td>101–106</td></tr></tbody></table>
+    </div>
+  </div>
+  <button class="product-flip-toggle" type="button" aria-controls="details-wool-coat" aria-expanded="false"><span>Деталі товару</span></button>
+</div><div class="p-5"><p class="eyebrow">Верхній одяг</p><h3 class="font-bold text-xl my-2">Пальто-кокон із преміальної вовни</h3><p class="text-muted mb-4">Графіт · шерсть і кашемір</p><strong class="text-2xl">5 400 грн</strong><button class="button primary w-full mt-4 add-cart" type="button" data-price="5400">Додати в кошик</button></div></article>
+      <article class="card overflow-hidden" data-category="Сорочки" data-name="Сорочка вільного крою"><div class="product-photo-panel">
+  <div class="product-flip">
+    <figure class="product-front" aria-hidden="false"><img src="assets/image-0ad6e3f60b6c09.webp" alt="Молочна бавовняна сорочка вільного крою" width="1080" height="720" loading="lazy" decoding="async"></figure>
+    <div class="product-back" id="details-cotton-shirt" aria-hidden="true">
+      <dl><dt>Склад</dt><dd>Натуральна бавовна</dd><dt>Колір</dt><dd>Молочний</dd><dt>Крій</dt><dd>Вільний</dd></dl>
+      <table class="product-sizes"><caption>Орієнтовна сітка за мірками тіла</caption><thead><tr><th scope="col">Розмір</th><th scope="col">Обхват грудей, см</th></tr></thead><tbody><tr><th scope="row">S</th><td>84–88</td></tr><tr><th scope="row">M</th><td>89–94</td></tr><tr><th scope="row">L</th><td>95–100</td></tr><tr><th scope="row">XL</th><td>101–106</td></tr></tbody></table>
+    </div>
+  </div>
+  <button class="product-flip-toggle" type="button" aria-controls="details-cotton-shirt" aria-expanded="false"><span>Деталі товару</span></button>
+</div><div class="p-5"><p class="eyebrow">Сорочки та блузи</p><h3 class="font-bold text-xl my-2">Сорочка вільного крою з бавовни</h3><p class="text-muted mb-4">Молочний · натуральна бавовна</p><strong class="text-2xl">2 200 грн</strong><button class="button primary w-full mt-4 add-cart" type="button" data-price="2200">Додати в кошик</button></div></article>
+    </div><button id="resetSearch" hidden type="button" class="button outline mt-5">Показати всі товари</button></div></section>
+    <section id="about" class="shell grid grid-cols-1 lg:grid-cols-2 gap-10 items-center px-4 md:px-6 py-14 md:py-20"><div><p class="eyebrow">Історія створення</p><h2 class="font-display font-bold text-3xl md:text-4xl my-4">«БрендUa» — мода, що поважає ваш час</h2><p class="text-muted">Ми об’єднали крафтову майстерність українських швачок, натуральні матеріали та розумний AI Size Assistant. Мода має дарувати впевненість у кожній деталі.</p><blockquote class="border-l-4 border-clay bg-cloud p-5 mt-5 italic">Купувати український одяг онлайн має бути впевнено та радісно.</blockquote></div><img class="atelier-photo rounded-2xl shadow-md" src="assets/image-7af327269718f2.webp" alt="Майстриня працює з лляною тканиною та вишивкою в швейній майстерні" width="1080" height="720" loading="lazy" decoding="async"></section>
+    <!-- Services: buying assistance and delivery -->
+    <section id="services" class="bg-cloud py-14 md:py-20"><div class="shell px-4 md:px-6"><div class="section-heading"><p class="eyebrow">Персональний сервіс</p><h2>Від вибору до першої примірки</h2><p>Три прості кроки до впевненого замовлення українського одягу.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"><article class="card p-6"><p class="eyebrow">01 · Підбір</p><h3 class="font-bold text-xl my-3">Знайдіть свій розмір</h3><p class="text-muted">Вкажіть зріст, вагу й бажану посадку. Помічник запропонує орієнтовний розмір.</p><a href="#calculator" class="button outline mt-5 transition hover:shadow-md">Підібрати</a></article><article class="card p-6"><p class="eyebrow">02 · Колекція</p><h3 class="font-bold text-xl my-3">Оберіть улюблену річ</h3><p class="text-muted">Перегляньте каталог натурального льону, бавовни та вовни.</p><a href="#catalog" class="button outline mt-5 transition hover:shadow-md">До каталогу</a></article><article class="card p-6"><p class="eyebrow">03 · Доставка</p><h3 class="font-bold text-xl my-3">Приміряйте вдома</h3><p class="text-muted">Ознайомтеся з умовами доставки й безкоштовного обміну.</p><a href="#delivery" class="button outline mt-5 transition hover:shadow-md">Доставка й обмін</a></article></div></div></section>
+    <!-- Media integration: themed external YouTube video and local brand animation -->
+    <section id="media" class="shell px-4 md:px-6 py-14 md:py-20"><div class="section-heading"><p class="eyebrow">Культура та технології</p><h2>Український стиль у русі</h2><p>Знайомство з традицією вишивки та цифровим підбором розміру.</p></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><figure class="card p-4">
+  <div class="youtube-frame" data-youtube>
+    <a class="youtube-preview" href="https://www.youtube.com/watch?v=mYk0NKUeMRQ&amp;hl=uk" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+      <span>Дивитися відео на YouTube</span>
+    </a>
+  </div>
+  <template id="embroidery-video-template">
+    <iframe class="youtube-player" src="https://www.youtube-nocookie.com/embed/mYk0NKUeMRQ?hl=uk" title="Історія української вишиванки — Мінкульт" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </template>
+  <figcaption class="mt-3 font-semibold">Історія української вишиванки · Мінкульт <a class="text-sm underline" href="https://www.youtube.com/watch?v=mYk0NKUeMRQ&amp;hl=uk" target="_blank" rel="noopener noreferrer">Відкрити оригінал на YouTube</a></figcaption>
+</figure><figure class="card p-4"><video class="w-full aspect-video rounded-xl object-cover" controls playsinline preload="metadata" poster="assets/image-eabd2bd7086d7d.webp"><source src="assets/video-0511d56ca67ebd.webm" type="video/webm"><source src="assets/video-91e0c4ae6427c2.mp4" type="video/mp4"></video><figcaption class="mt-3 font-semibold">БрендUa · демонстраційне відео AI Size Assistant</figcaption></figure></div></section>
+    <!-- Contacts: responsive map iframe; weather widget powered by Open-Meteo -->
+    <section id="contacts" class="bg-cloud py-14 md:py-20"><div class="shell px-4 md:px-6"><div class="section-heading"><p class="eyebrow">Made in Ukraine</p><h2>Львів — місто українського крафту</h2><p>Інтерактивна карта міста та актуальний погодний інформер.</p></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-5"><figure class="card p-4 lg:col-span-2"><button type="button" class="button outline" data-map-activate>Показати інтерактивну карту</button><template id="map-template"><iframe class="w-full aspect-video rounded-xl" lang="uk" src="https://maps.google.com/maps?q=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0&amp;z=12&amp;hl=uk&amp;gl=ua&amp;output=embed" title="Інтерактивна карта Львова" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template><figcaption class="mt-3 text-sm text-muted">Львів, Україна. Карта міста, а не адреса фізичного магазину. <a class="text-sm underline" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0&amp;hl=uk" target="_blank" rel="noopener noreferrer">Відкрити Google Maps</a></figcaption></figure><aside aria-label="Погодний інформер Львова" class="card p-6"><p class="eyebrow">Динамічний інформер</p><h3 class="font-bold text-xl my-3">Погода у Львові</h3><p id="weatherStatus" role="status" class="text-muted">Натисніть, щоб отримати актуальні дані.</p><button id="weatherRefresh" type="button" class="button outline w-full mt-4">Оновити погоду</button><p class="text-sm text-muted mt-4">Дані: <a class="underline" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p></aside></div></div></section>
+    <section id="cta" class="shell px-4 md:px-6 py-14 md:py-20"><div class="bg-ink text-white rounded-2xl p-6 md:p-12 text-center"><p class="eyebrow text-clay">Зробіть перший крок</p><h2 class="font-display font-bold text-3xl md:text-4xl my-4">Знайдіть річ, яка пасує саме вам</h2><p class="text-slate-300 max-w-xl mx-auto mb-6">Персональний цифровий підбір допоможе почати з правильного розміру.</p><a href="#calculator" class="button accent w-full sm:w-auto transition hover:shadow-lg">Підібрати мій розмір</a></div></section>
+  <section id="feedback" class="shell px-4 md:px-6 py-14 md:py-20" aria-labelledby="feedback-title">
+  <div class="section-heading"><p class="eyebrow">Консультація</p><h2 id="feedback-title">Напишіть нам</h2><p>Допоможемо підібрати розмір або відповімо на запитання про виріб.</p></div>
+  <form id="feedback-form" class="course-panel" novalidate>
+    <div class="course-fields">
+      <div><label for="fb-name">Ім’я</label><input class="field" id="fb-name" name="name" autocomplete="name" required minlength="2" maxlength="70" aria-describedby="fb-name-error"><small id="fb-name-error" class="field-error" aria-live="polite"></small></div>
+      <div><label for="fb-email">Електронна пошта</label><input class="field" id="fb-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="fb-email-error"><small id="fb-email-error" class="field-error" aria-live="polite"></small></div>
+      <div><label for="fb-phone">Телефон</label><input class="field" id="fb-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 67 123 45 67" required maxlength="25" aria-describedby="fb-phone-hint fb-phone-error"><small id="fb-phone-hint">Український номер у форматі +380.</small><small id="fb-phone-error" class="field-error" aria-live="polite"></small></div>
+      <div><label for="fb-topic">Тема звернення</label><select class="field" id="fb-topic" name="topic" required aria-describedby="fb-topic-error"><option value="">Оберіть тему</option><option value="size">Підбір розміру</option><option value="product">Питання про виріб</option><option value="exchange">Обмін і доставка</option></select><small id="fb-topic-error" class="field-error" aria-live="polite"></small></div>
+    </div>
+    <label for="fb-message">Повідомлення</label><textarea class="field" id="fb-message" name="message" rows="4" required minlength="10" maxlength="1000" aria-describedby="fb-message-error"></textarea><small id="fb-message-error" class="field-error" aria-live="polite"></small>
+    <label class="course-consent" for="fb-consent"><input id="fb-consent" name="consent" type="checkbox" required aria-describedby="fb-consent-error">Погоджуюся на обробку введених даних у демонстраційній формі.</label><small id="fb-consent-error" class="field-error" aria-live="polite"></small>
+    <p class="text-muted course-note">Навчальна форма. Дані обробляються лише в браузері.</p><button class="button primary" type="submit">Надіслати запит</button>
+  </form>
+  <dialog id="feedback-success" class="course-dialog" aria-labelledby="fb-success-title"><h2 id="fb-success-title">Звернення перевірено</h2><p>Поля пройшли клієнтську валідацію. Це демонстрація надсилання.</p><form method="dialog"><button class="button primary" autofocus>Готово</button></form></dialog>
+</section>
+
+<section id="collection-gallery" class="shell px-4 md:px-6 py-14 md:py-20" aria-labelledby="gallery-title"><div class="section-heading"><p class="eyebrow">Колекція</p><h2 id="gallery-title">Вироби та майстерня</h2><p>Відкрийте зображення, щоб роздивитися деталі.</p></div><div id="collection-swiper" class="swiper course-gallery"><div class="swiper-wrapper course-gallery-track"><div class="swiper-slide"><a href="assets/gallery/suit.webp" data-fancybox="brandua" data-caption="Лляний костюм"><img src="assets/gallery/suit.webp" width="1080" height="720" alt="Теракотовий жакет і штани" loading="lazy" decoding="async"></a><p>Лляний костюм</p></div>
+<div class="swiper-slide"><a href="assets/gallery/coat.webp" data-fancybox="brandua" data-caption="Пальто-кокон"><img src="assets/gallery/coat.webp" width="1080" height="720" alt="Графітове вовняне пальто" loading="lazy" decoding="async"></a><p>Пальто-кокон</p></div>
+<div class="swiper-slide"><a href="assets/gallery/shirt.webp" data-fancybox="brandua" data-caption="Бавовняна сорочка"><img src="assets/gallery/shirt.webp" width="1080" height="720" alt="Сорочка молочного кольору" loading="lazy" decoding="async"></a><p>Бавовняна сорочка</p></div>
+<div class="swiper-slide"><a href="assets/gallery/atelier.webp" data-fancybox="brandua" data-caption="Український крафт"><img src="assets/gallery/atelier.webp" width="1080" height="720" alt="Робота з тканиною у майстерні" loading="lazy" decoding="async"></a><p>Український крафт</p></div>
+<div class="swiper-slide"><a href="assets/gallery/campaign.webp" data-fancybox="brandua" data-caption="Колекція БрендUa"><img src="assets/gallery/campaign.webp" width="1080" height="720" alt="Образ з колекції БрендUa серед соняшників" loading="lazy" decoding="async"></a><p>Колекція БрендUa</p></div></div><div class="course-gallery-controls"><button class="button outline" type="button" data-prev>Назад</button><button class="button outline" type="button" data-next>Далі</button><button class="button outline" type="button" data-autoplay>Автогортання</button><div class="swiper-pagination course-gallery-dots"></div></div></div><dialog id="gallery-fallback" class="course-dialog course-lightbox" aria-label="Галерея колекції"><figure><img alt=""><figcaption></figcaption></figure><div class="course-gallery-controls"><button class="button outline" type="button" data-lightbox-prev>Назад</button><button class="button outline" type="button" data-lightbox-next>Далі</button><form method="dialog"><button class="button primary">Закрити</button></form></div></dialog></section>
+<section id="estimate" class="shell px-4 md:px-6 py-14 md:py-20" aria-labelledby="estimate-title">
+  <div class="section-heading"><p class="eyebrow">Кошторис</p><h2 id="estimate-title">Розрахуйте вартість замовлення</h2><p>Оберіть виріб, кількість і спосіб отримання.</p></div>
+  <form id="estimate-form" class="course-panel" novalidate>
+    <div class="course-fields">
+      <div><label for="est-item">Виріб</label><select class="field" id="est-item" name="item"><option value="suit">Лляний костюм</option><option value="coat">Пальто-кокон</option><option value="shirt">Бавовняна сорочка</option></select></div>
+      <div><label for="est-count">Кількість від 1 до 20</label><input class="field" id="est-count" name="count" type="text" inputmode="numeric" value="1" aria-describedby="est-error" required></div>
+      <div><label for="est-delivery">Доставка</label><select class="field" id="est-delivery" name="delivery"><option value="pickup">Самовивіз · 0 грн</option><option value="branch">До відділення · 90 грн</option><option value="courier">Кур’єр · 150 грн</option></select></div>
+      <label for="est-gift" class="course-consent"><input id="est-gift" name="gift" type="checkbox">Подарункове пакування · 75 грн за виріб</label>
+    </div>
+    <p class="field-error" id="est-error" role="alert"></p>
+    <p>Орієнтовна сума <output class="text-2xl font-bold" id="est-total" aria-live="polite" for="est-item est-count est-delivery est-gift">—</output></p>
+    <p class="text-muted" id="est-breakdown"></p>
+  </form>
+</section>
+
+</main>
+  <footer id="delivery" class="bg-ink text-white py-12"><div class="shell px-4 md:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"><div><h2 class="font-display font-bold text-2xl">Бренд<span class="text-clay">Ua</span></h2><p class="text-slate-300 mt-3">Локальна авторська мода з цифровим підбором розміру. Виготовлено в Україні.</p></div><div><h2 class="font-bold text-lg mb-3">Каталог</h2><ul class="grid gap-3 text-slate-300"><li><a href="#catalog" data-filter="Костюми">Костюми</a></li><li><a href="#catalog" data-filter="Пальта">Пальта</a></li><li><a href="#catalog" data-filter="Сорочки">Сорочки</a></li></ul></div><div><h2 class="font-bold text-lg mb-3">Клієнтам</h2><ul class="grid gap-3 text-slate-300"><li><a href="#calculator">AI Помічник</a></li><li>Доставка Новою Поштою</li><li>Безкоштовний обмін розміру</li><li>Київ / Львів, Україна</li></ul></div><div><h2 class="font-bold text-lg mb-3">Будьте в курсі</h2><form id="subscribeForm"><label for="email" class="text-slate-300">Електронна пошта</label><input class="field mt-2" type="email" id="email" required placeholder="name@example.com"><button type="submit" class="button accent w-full mt-3">Підписатися</button><p id="subscribeStatus" role="status" class="mt-2 text-sm"></p></form></div></div><div class="shell px-4 md:px-6 mt-10 pt-5 border-t border-slate-600 text-sm text-slate-300">© 2026 БрендUa. Студентський проєкт НУ «Львівська політехніка».</div></footer>
+<script defer src="script-5481b61a7abca4.js"></script>
+<script defer src="script-83335a492a99f9.js"></script>
+<script defer src="script-c505a86299dbc3.js"></script>
+<script defer src="assets/feedback.js"></script>
+<script defer src="assets/gallery.js"></script>
+<script defer src="assets/estimate.js"></script>
+<script defer src="assets/deferred-map.js"></script>
+</body>
+</html>

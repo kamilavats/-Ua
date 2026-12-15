@@ -1,0 +1,1 @@
+document.querySelector('[data-map-activate]').addEventListener('click', event => { const frame = document.getElementById('map-template').content.cloneNode(true); event.currentTarget.replaceWith(frame); }, {once:true});
