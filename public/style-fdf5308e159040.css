@@ -1,0 +1,47 @@
+
+.hero-stat {
+  border-radius: .65rem;
+  transition: color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.hero-stat:hover {
+  background: #f8e9de;
+  box-shadow: 0 0 0 .3rem #f8e9de;
+  color: #7b482e;
+}
+.hero-stat:hover .text-muted { color: #7b482e; }
+.product-photo-panel {
+  position: relative;
+  isolation: isolate;
+  perspective: 900px;
+  background: #e9dfd3;
+}
+.product-flip {
+  display: grid;
+  transition: transform .42s ease;
+  transform-style: preserve-3d;
+}
+.product-photo-panel[data-open] .product-flip { transform: rotateY(180deg); }
+.product-front, .product-back { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; }
+.product-front { position: relative; min-height: 19rem; margin: 0; }
+.product-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.product-back {
+  display: block;
+  transform: rotateY(180deg);
+  background: #f8f9fa;
+  padding: .9rem .95rem 3.5rem;
+  font-size: .83rem;
+  line-height: 1.35;
+}
+.product-back dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .55rem; margin: .4rem 0 .55rem; }
+.product-back dt { font-weight: 700; }
+.product-back dd { margin: 0; }
+.product-sizes { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.product-sizes caption { text-align: left; margin-bottom: .2rem; font-weight: 600; }
+.product-sizes td, .product-sizes th { padding: .2rem .35rem; border-bottom: 1px solid #dbe1e7; }
+.product-sizes th { font-weight: 600; }
+.product-flip-toggle { position: absolute; z-index: 2; inset: 0; border: 0; background: transparent; color: #fff; cursor: pointer; border-radius: .25rem; }
+.product-flip-toggle:focus-visible { outline-offset: -4px; }
+.product-flip-toggle span { position: absolute; bottom: .65rem; right: .65rem; display: inline-block; padding: .45rem .75rem; border-radius: .5rem; background: #1a2530; font-size: .82rem; }
+.atelier-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .product-flip, .hero-stat { transition: none; } }
+

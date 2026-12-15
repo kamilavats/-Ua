@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="315" viewBox="0 0 930 315">
+
+<g transform="translate(21 26) scale(1.6)">
+  <path d="M100 80 V67 C100 67 118 63 118 47 C118 35 109 29 100 29 C91 29 83 35 83 45" fill="none" stroke="#1A2530" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="83" cy="46" r="9.5" fill="#4A90E2"/>
+  <path d="M100 82 L24 132 H176 Z" fill="none" stroke="#1A2530" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="20" y="148" width="160" height="26" rx="5" fill="#D48B5E"/>
+  <path d="M45 152L54 161L45 170L36 161Z" fill="#1A2530"/><path d="M75 152L84 161L75 170L66 161Z" fill="#1A2530"/><path d="M100 152L109 161L100 170L91 161Z" fill="#1A2530"/><path d="M125 152L134 161L125 170L116 161Z" fill="#1A2530"/><path d="M155 152L164 161L155 170L146 161Z" fill="#1A2530"/>
+  <path d="M45 157.8L48.2 161L45 164.2L41.8 161Z" fill="#F8F9FA"/><path d="M75 157.8L78.2 161L75 164.2L71.8 161Z" fill="#F8F9FA"/><path d="M100 157.8L103.2 161L100 164.2L96.8 161Z" fill="#F8F9FA"/><path d="M125 157.8L128.2 161L125 164.2L121.8 161Z" fill="#F8F9FA"/><path d="M155 157.8L158.2 161L155 164.2L151.8 161Z" fill="#F8F9FA"/>
+</g>
+<text x="346" y="206" font-family="Fira Sans" font-weight="700" font-size="136" letter-spacing="-2"><tspan fill="#1A2530">Бренд</tspan><tspan fill="#D48B5E">Ua</tspan></text>
+</svg>
