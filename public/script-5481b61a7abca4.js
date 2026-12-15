@@ -26,7 +26,9 @@ document.querySelectorAll('[data-filter]').forEach(a => a.addEventListener('clic
 $('resetSearch').addEventListener('click', () => { $('search').value=''; search(''); });
 const cart = new Map();
 function updateCart() {
-  $('cartCount').textContent = [...cart.values()].reduce((a,b)=>a+b.qty,0);
+  const count = [...cart.values()].reduce((a,b)=>a+b.qty,0);
+  $('cartCount').textContent = count;
+  $('cartToggle').setAttribute('aria-label', `Кошик, ${count}`);
   $('cartItems').replaceChildren();
   let total=0; for (const [name, item] of cart) { const li=document.createElement('li'); li.textContent=`${name}: ${item.qty} × ${item.price} грн`; $('cartItems').append(li); total+=item.qty*item.price; }
   $('cartStatus').textContent=cart.size?`Разом: ${total.toLocaleString('uk-UA')} грн`:'Кошик порожній';
@@ -35,7 +37,7 @@ document.querySelectorAll('.add-cart').forEach(b=>b.addEventListener('click',()=
 $('clearCart').addEventListener('click',()=>{cart.clear();updateCart();});
 $('sizeForm').addEventListener('submit',e=>{e.preventDefault();const h=Number($('height').value),w=Number($('weight').value); const size=h<165&&w<55?'XS':h<170&&w<62?'S':h<=178&&w<=75?'M':h<=186&&w<=88?'L':'XL'; $('sizeResult').textContent=`Орієнтовний розмір: ${size}. Остаточний вибір залежить від мірок виробу.`;});
 $('subscribeForm').addEventListener('submit',e=>{e.preventDefault();$('subscribeStatus').textContent='Дякуємо! Демонстраційна форма: дані не надсилаються.';});
-const video=$('heroVideo'); function updateVideo(){ $('videoToggle').textContent=video.paused?'Відтворити':'Пауза'; $('videoToggle').setAttribute('aria-label',video.paused?'Відтворити відео':'Призупинити відео'); }
+const video=$('heroVideo'); function updateVideo(){ $('videoToggle').textContent=video.paused?'Відтворити':'Пауза'; $('videoToggle').setAttribute('aria-label',video.paused?'Відтворити відео':'Пауза відео'); }
 $('videoToggle').addEventListener('click',()=>{if(video.paused)video.play().catch(()=>{});else video.pause();}); video.addEventListener('pause',updateVideo);video.addEventListener('play',updateVideo); if(!matchMedia('(prefers-reduced-motion: reduce)').matches){video.play().catch(updateVideo);}else{video.pause();updateVideo();}
 async function refreshWeather(){
   const status=$('weatherStatus'),btn=$('weatherRefresh');btn.disabled=true;status.textContent='Завантаження прогнозу…';
