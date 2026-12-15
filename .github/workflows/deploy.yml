@@ -1,0 +1,51 @@
+name: Перевірка і публікація BrandUa
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: brandua-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check.cjs
+      - name: Lighthouse mobile and desktop
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory public &
+          server=$!
+          trap 'kill "$server"' EXIT
+          mkdir -p lighthouse
+          curl --retry 10 --retry-connrefused --fail --silent http://127.0.0.1:8000/ --output /dev/null
+          npx --yes lighthouse@12 http://127.0.0.1:8000/ --chrome-flags='--headless --no-sandbox' --output=html --output-path=lighthouse/mobile.html
+          npx --yes lighthouse@12 http://127.0.0.1:8000/ --preset=desktop --chrome-flags='--headless --no-sandbox' --output=html --output-path=lighthouse/desktop.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: public
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
