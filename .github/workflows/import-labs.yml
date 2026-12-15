@@ -1,0 +1,27 @@
+name: Import BrandUa lab history
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: import-brandua-history
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore and publish original Git history
+        run: |
+          git bundle verify brandua-history.bundle
+          git fetch ./brandua-history.bundle refs/heads/main:refs/remotes/bundle/main 'refs/tags/*:refs/tags/*'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-commit --no-ff --allow-unrelated-histories -s ours bundle/main
+          git checkout bundle/main -- .gitignore README.md netlify.toml public scripts vercel.json
+          git rm brandua-history.bundle
+          node scripts/check.cjs
+          git commit -m 'Import BrandUa website and lab 8–12 history'
+          git push --atomic origin HEAD:refs/heads/main 'refs/tags/*:refs/tags/*'
