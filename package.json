@@ -1,0 +1,11 @@
+{
+  "name": "brandua-lab-10",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "vite public --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.3"
+  }
+}
