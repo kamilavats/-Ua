@@ -91,8 +91,113 @@
 }
 .brand-partner-split > div p:not(.eyebrow) { color: var(--brand-muted); max-width: 36rem; }
 .brand-partner-split .brand-photo { border-radius: 1rem; }
-.brand-collaboration .brand-panel, .brand-materials .brand-panel {
+.brand-materials .brand-panel {
   border-top: 3px solid var(--brand-accent);
+}
+.brand-paper {
+  --paper: #f3eadd;
+  --paper-light: #fffaf1;
+  --paper-ink: #634733;
+  --paper-rule: #8c6d4b55;
+  --paper-shadow: #4931191c;
+  --paper-dot: #784f3322;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-top: 9rem;
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+  background:
+    radial-gradient(circle at 20% 15%, var(--paper-dot) .55px, transparent .8px) 0 0 / 5px 5px,
+    radial-gradient(ellipse at 58% 10%, var(--paper-light), transparent 66%),
+    var(--paper);
+}
+:root[data-theme="dark"] .brand-paper {
+  --paper: #24252a;
+  --paper-light: #393234;
+  --paper-ink: #e4bfaa;
+  --paper-rule: #c9a68d66;
+  --paper-shadow: #110d0b47;
+  --paper-dot: #dbb7941c;
+}
+.brand-paper::before, .brand-paper::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(14rem, 32vw, 36rem);
+  height: clamp(18rem, 32vw, 38rem);
+  border: 1px solid var(--paper-rule);
+  background:
+    linear-gradient(var(--paper-rule), var(--paper-rule)) center 12% / 84% 5% no-repeat,
+    linear-gradient(var(--paper-rule), var(--paper-rule)) center 22% / 84% 1px no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 6px, var(--paper-rule) 6px 7px) 8% 69% / 25% 59% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 6px, var(--paper-rule) 6px 7px) 51% 69% / 25% 59% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 6px, var(--paper-rule) 6px 7px) 92% 69% / 25% 59% no-repeat,
+    var(--paper-light);
+  box-shadow: 0 .85rem 2rem var(--paper-shadow);
+  opacity: .48;
+  pointer-events: none;
+}
+.brand-paper::before { inset: -12% auto auto -12%; transform: rotate(-13deg); }
+.brand-paper::after { inset: auto -10% -35% auto; transform: rotate(11deg); }
+.brand-paper-masthead {
+  position: relative;
+  border-block: 3px double var(--paper-rule);
+  margin-bottom: clamp(1.3rem, 3vw, 2.25rem);
+  padding: clamp(1rem, 3vw, 1.7rem) .65rem;
+  background: var(--paper-light);
+}
+.brand-paper-masthead .section-heading { margin: 0 auto; }
+.brand-paper-masthead h2 { text-wrap: balance; }
+.brand-paper .brand-paper-card {
+  position: relative;
+  height: 100%;
+  border: 1px solid var(--paper-rule);
+  border-radius: .42rem;
+  padding: clamp(1.15rem, 2.5vw, 1.7rem);
+  box-shadow: 0 .35rem 1rem var(--paper-shadow);
+}
+.brand-paper .brand-paper-card h3 {
+  border-top: 1px solid var(--paper-rule);
+  padding-top: .85rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.18rem, 2vw, 1.6rem);
+  line-height: 1.17;
+}
+.brand-paper-icon {
+  display: inline-grid;
+  width: 3.55rem;
+  height: 3.55rem;
+  margin-bottom: .8rem;
+  place-items: center;
+  border: 1px solid var(--paper-rule);
+  border-radius: 50%;
+  color: var(--brand-text);
+  background: var(--paper);
+}
+.brand-paper-icon svg { width: 1.95rem; height: 1.95rem; display: block; }
+.brand-paper-icon .brand-icon-accent { stroke: var(--brand-accent); }
+@media (hover: hover) and (pointer: fine) {
+  .brand-paper .brand-paper-card:hover { border-color: var(--brand-accent); }
+  .brand-paper-card:hover .brand-paper-icon { color: var(--brand-accent); background: var(--paper-light); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand-paper-card, .brand-paper-icon { transition: transform .24s ease, background-color .24s ease, color .24s ease; }
+  .brand-paper-card:hover { transform: translateY(-3px); }
+  .brand-paper-card:hover .brand-paper-icon--shop svg { animation: brand-paper-bounce .48s ease; }
+  .brand-paper-card:hover .brand-paper-icon--thread svg { animation: brand-paper-wind .52s ease-in-out; }
+  .brand-paper-card:hover .brand-paper-icon--ideas svg { animation: brand-paper-sketch .48s ease; }
+  @keyframes brand-paper-bounce {
+    40% { transform: translateY(-5px) scale(1.08); }
+    72% { transform: translateY(1px); }
+  }
+  @keyframes brand-paper-wind {
+    35% { transform: rotate(-18deg); }
+    70% { transform: rotate(9deg); }
+  }
+  @keyframes brand-paper-sketch {
+    42% { transform: translate(3px, -4px) rotate(-11deg); }
+    72% { transform: translate(-1px, 1px) rotate(4deg); }
+  }
 }
 .brand-materials { margin-top: clamp(2rem, 5vw, 4rem); }
 .brand-materials h4 { margin-bottom: .5rem; font-weight: 700; font-size: 1.15rem; }
