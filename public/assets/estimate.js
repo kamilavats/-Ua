@@ -11,7 +11,8 @@
   function updateEstimate() {
     const raw = quantity.value.trim();
     const units = Number(raw);
-    const price = prices.get(form.elements.namedItem('item').value);
+    const item = form.elements.namedItem('item').selectedOptions[0];
+    const price = item?.dataset.price ? Number(item.dataset.price) : prices.get(item?.value);
     const shipping = delivery.get(form.elements.namedItem('delivery').value);
     const validQuantity = /^\d{1,2}$/.test(raw) && Number.isInteger(units) && units >= 1 && units <= 20;
     const packaging = form.elements.namedItem('gift').checked ? units * 75 : 0;

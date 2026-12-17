@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>БрендUa — самостійна робота</title><meta name="description" content="Каталог українського одягу БрендUa, подарункова добірка, калькулятор замовлення і форма звернення."><link rel="canonical" href="https://brandua-labs-demo.netlify.app/samostiina.html"><meta property="og:title" content="БрендUa — каталог і подарункова добірка"><meta property="og:description" content="Оберіть вироби за матеріалом і ціною та розрахуйте вартість навчального замовлення."><meta property="og:image" content="https://brandua-labs-demo.netlify.app/assets/gallery/campaign.webp"><meta property="og:url" content="https://brandua-labs-demo.netlify.app/samostiina.html"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css"><script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
+<link rel="stylesheet" href="style-e59abdb172adf6.css">
+<style>
+#brandua-self{--ink:#1a2530;--paper:#f8f9fa;--card:#fff;--accent:#d48b5e;--rule:#d1d5db;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui;padding:clamp(1rem,4vw,2rem);max-width:74rem;margin:auto}
+#brandua-self[data-theme=dark]{--ink:#f8f9fa;--paper:#1a2530;--card:#253341;--rule:#687583;color-scheme:dark}
+#brandua-self *{box-sizing:border-box}
+#brandua-self [hidden]{display:none!important}
+#brandua-self h1,#brandua-self h2,#brandua-self h3{font-family:Georgia,serif;margin:.2em 0 .5em}
+#brandua-self header,#brandua-self nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#brandua-self header{justify-content:space-between;border-bottom:2px solid var(--accent);padding-bottom:.65rem;margin-bottom:1rem}
+#brandua-self button,#brandua-self input,#brandua-self select,#brandua-self textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:.38rem .65rem;min-height:44px;border-radius:4px;max-width:100%}
+#brandua-self button{cursor:pointer}
+#brandua-self :focus-visible{outline:3px solid #4a90e2;outline-offset:2px}
+#brandua-self [aria-pressed=true]{color:#1a2530;background:var(--accent);border-color:var(--accent)}
+#brandua-self form{display:grid;gap:.55rem}
+#brandua-self label{display:grid;gap:.2rem}
+#brandua-self .check{display:flex;align-items:center;gap:.55rem}
+#brandua-self #sw-filters,#brandua-self .products,#brandua-self .shop{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+#brandua-self article,#brandua-self aside{border:1px solid var(--rule);background:var(--card);padding:.8rem;min-width:0}
+#brandua-self .products img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:.6rem}
+#brandua-self aside h3{margin-top:0}
+#brandua-self a{color:inherit;text-underline-offset:.2em}
+#brandua-self [aria-invalid=true]{border:2px solid #e74c3c}
+#brandua-self small{display:block;font-size:.87rem}
+#brandua-self .shop{grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){#brandua-self .shop{grid-template-columns:minmax(0,2fr) minmax(14rem,1fr)}}
+</style></head><body>
+<div id="brandua-self">
+<header><a href="/" aria-label="Перейти до основної вітрини"><h1>БрендUa</h1></a><button id="sw-theme" type="button" aria-pressed="false">Темна тема</button>
+<nav class="flex flex-wrap gap-2" aria-label="Розділи самостійної роботи"><button type="button" data-view="home" aria-pressed="true">Головна</button><button type="button" data-view="catalog" aria-pressed="false">Каталог</button><button type="button" data-view="about" aria-pressed="false">Про бренд</button><button type="button" data-view="contact" aria-pressed="false">Контакти</button></nav></header>
+<main>
+<section id="sw-home"><h2>Український авторський одяг</h2><p>Зберіть подарункову добірку зі зразків колекції та розрахуйте демонстраційну вартість з пакуванням і доставкою.</p><p><a href="/">Відкрити основну вітрину «БрендUa»</a></p><img src="assets/gallery/campaign.webp" width="1080" height="720" alt="Модель у вишитому костюмі серед соняшників" style="width:min(100%,720px);height:auto"></section>
+<section id="sw-catalog" hidden><h2>Каталог</h2><div class="shop grid gap-4"><div>
+<form id="sw-filters"><label>Категорія<select name="category"><option value="">Усі категорії</option></select></label><label>Матеріал<select name="material"><option value="">Усі матеріали</option></select></label><label>Ціна до, грн<input name="price" type="number" min="0" step="1"></label><button type="reset">Скинути фільтри</button></form>
+<p id="sw-count" role="status">Завантаження каталогу…</p><button type="button" id="sw-retry" hidden>Повторити завантаження</button><div id="sw-products" class="products grid gap-3"></div></div>
+<aside><h3>Подарункова добірка</h3><ul id="sw-cart"></ul><label>Доставка<select id="sw-delivery"><option value="0">Самовивіз · 0 грн</option><option value="90">У відділення · 90 грн</option><option value="150">Кур’єром · 150 грн</option></select></label><label class="check"><input id="sw-gift" type="checkbox"> Пакування · 75 грн за виріб</label><p>Разом <strong><output id="sw-total" aria-live="polite"></output></strong></p></aside></div></section>
+<section id="sw-about" hidden><h2>Про бренд</h2><p>Навчальна вітрина українського авторського одягу. У демонстраційній добірці представлені вироби з льону, вовни з кашеміром і бавовни.</p><p><a href="https://brandua-labs-demo.netlify.app/#about">Історія бренду</a> · <a href="/#collection-gallery">Галерея виробів і майстерні</a></p><div class="products"><a href="assets/gallery/atelier.webp" data-fancybox="selfwork"><img src="assets/gallery/atelier.webp" width="1080" height="720" alt="Робота у майстерні" loading="lazy"></a><a href="assets/gallery/suit.webp" data-fancybox="selfwork"><img src="assets/gallery/suit.webp" width="1080" height="720" alt="Лляний костюм" loading="lazy"></a></div></section>
+<section id="sw-contact" hidden><h2>Контакти</h2><p>Для перевірки використовуйте умовні дані. Форма перевіряє їх у браузері.</p><form id="sw-message" novalidate>
+<label>Ім’я<input name="name" maxlength="70" required><small id="sw-error-name"></small></label><label>Електронна пошта<input type="email" name="email" maxlength="254" required><small id="sw-error-email"></small></label><label>Телефон<input type="tel" name="phone" maxlength="25" placeholder="+380…" required><small id="sw-error-phone"></small></label><label>Повідомлення<textarea name="message" minlength="10" maxlength="1000" required></textarea><small id="sw-error-message"></small></label><label class="check"><input type="checkbox" name="consent" required> Погоджуюся на перевірку умовних даних</label><small id="sw-error-consent"></small><button type="submit">Перевірити звернення</button><p id="sw-status" role="status"></p></form></section>
+</main></div>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  window.Fancybox?.bind("[data-fancybox=selfwork]", {});
+function selectProducts(products, category, material, maxPrice) {
+  return products.filter(item =>
+    (!category || item.category === category) &&
+    (!material || item.materials.includes(material)) &&
+    (maxPrice === null || item.price <= maxPrice));
+}
+
+function estimate(items, delivery, gift) {
+  if (!items.length) return 0;
+  return items.reduce((total, item) => total + (item.price + (gift ? 75 : 0)) * item.quantity, delivery);
+}
+
+function validateContact({name,email,phone,message,consent}) {
+  const normalizedPhone=phone.replace(/[\s()-]/g,"");
+  return {
+    name: name.trim().length >= 2 && name.trim().length <= 70,
+    email: /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email.trim()),
+    phone: /^\+380\d{9}$/.test(normalizedPhone),
+    message: message.trim().length >= 10 && message.trim().length <= 1000,
+    consent: Boolean(consent)
+  };
+}
+  let products = null;
+  const root = document.getElementById("brandua-self");
+  const by = selector => root.querySelector(selector);
+  const nav = [...root.querySelectorAll("[data-view]")];
+  function showView(view) {
+    nav.forEach(item => {
+      const active = item.dataset.view === view;
+      item.setAttribute("aria-pressed", String(active));
+      by("#sw-" + item.dataset.view).hidden = !active;
+    });
+  }
+  function route() {
+    const view = location.hash.slice(1);
+    showView(nav.some(item => item.dataset.view === view) ? view : "home");
+  }
+  nav.forEach(button => button.addEventListener("click", () => { location.hash = button.dataset.view; }));
+  window.addEventListener("hashchange", route);
+  route();
+  const theme = by("#sw-theme");
+  function setTheme(dark) {
+    root.dataset.theme = dark ? "dark" : "light";
+    theme.setAttribute("aria-pressed", String(dark));
+  }
+  try { setTheme(localStorage.getItem("brandua-self-theme") === "dark"); } catch {}
+  theme.addEventListener("click", () => {
+    setTheme(root.dataset.theme !== "dark");
+    try { localStorage.setItem("brandua-self-theme", root.dataset.theme); } catch {}
+  });
+  const filters = by("#sw-filters"), catalog = by("#sw-products"), cartList = by("#sw-cart");
+  const basket = new Map();
+  const money = value => new Intl.NumberFormat("uk-UA").format(value) + " грн";
+  const el = (tag, value) => { const node = document.createElement(tag); node.textContent = value; return node; };
+  async function loadProducts() {
+    by("#sw-retry").hidden = true;
+    by("#sw-count").textContent = "Завантаження каталогу…";
+    try {
+      const response = await fetch("samostiina-data.json");
+      if (!response.ok) throw new Error("Catalog request failed");
+      products = await response.json();
+      for (const [key, values] of [["category",products.map(p=>p.category)],["material",products.flatMap(p=>p.materials)]]) {
+        for (const value of new Set(values)) filters.elements[key].add(new Option(value, value));
+      }
+      renderProducts();
+      renderCart();
+    } catch {
+      products = null;
+      by("#sw-count").textContent = "Каталог не завантажився. Спробуйте ще раз.";
+      by("#sw-retry").hidden = false;
+    }
+  }
+  function renderCart() {
+    const items = (products ?? []).filter(p => basket.has(p.id)).map(p => ({ ...p, quantity: basket.get(p.id) }));
+    cartList.replaceChildren();
+    if (!items.length) cartList.append(el("li", "Добірка порожня"));
+    items.forEach(item => {
+      const row = el("li", item.name + " × " + item.quantity + " ");
+      const remove = el("button", "−1");
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Зменшити кількість " + item.name);
+      remove.addEventListener("click", () => {
+        if (item.quantity > 1) basket.set(item.id, item.quantity - 1);
+        else basket.delete(item.id);
+        renderCart();
+        (cartList.querySelector("button") ?? by("#sw-delivery")).focus();
+      });
+      row.append(remove); cartList.append(row);
+    });
+    by("#sw-total").textContent = money(estimate(items, Number(by("#sw-delivery").value), by("#sw-gift").checked));
+  }
+  function renderProducts() {
+    if (!products) return;
+    const {category, material, price} = filters.elements;
+    catalog.replaceChildren();
+    if (!price.validity.valid) { by("#sw-count").textContent = "Введіть цілу невід’ємну ціну."; return; }
+    const visible = selectProducts(products, category.value, material.value, price.value === "" ? null : Number(price.value));
+    by("#sw-count").textContent = visible.length ? "Знайдено: " + visible.length : "За цими умовами товарів немає.";
+    visible.forEach(p => {
+      const card = document.createElement("article"), add = el("button","Додати до добірки");
+      add.type = "button";
+      add.setAttribute("aria-label", "Додати до добірки " + p.name);
+      add.addEventListener("click", () => { basket.set(p.id, (basket.get(p.id) ?? 0) + 1); renderCart(); });
+      const image = document.createElement("img");
+      image.src = "assets/gallery/" + p.image;
+      image.alt = p.alt;
+      image.width = 1080;
+      image.height = 720;
+      image.loading = "lazy";
+      card.append(image,el("h3",p.name),el("p",p.materials.join(", ")),el("p",money(p.price)),add);
+      catalog.append(card);
+    });
+  }
+  filters.addEventListener("input", renderProducts);
+  filters.addEventListener("submit", event => event.preventDefault());
+  filters.addEventListener("reset", () => requestAnimationFrame(renderProducts));
+  by("#sw-delivery").addEventListener("change", renderCart);
+  by("#sw-gift").addEventListener("change", renderCart);
+  by("#sw-retry").addEventListener("click", loadProducts);
+  loadProducts();
+  renderCart();
+  const contact = by("#sw-message");
+  const messages = {name:"Введіть від 2 до 70 символів.",email:"Перевірте формат електронної адреси.",phone:"Введіть +380 і дев’ять цифр.",message:"Введіть від 10 до 1000 символів.",consent:"Позначте згоду."};
+  contact.addEventListener("submit", event => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(contact));
+    const flags = validateContact({...values,consent:contact.elements.consent.checked});
+    let first;
+    Object.entries(flags).forEach(([key, valid]) => {
+      const field = contact.elements[key];
+      field.setAttribute("aria-invalid", String(!valid));
+      field.setAttribute("aria-describedby","sw-error-"+key);
+      by("#sw-error-"+key).textContent = valid ? "" : messages[key];
+      if (!valid && !first) first = field;
+    });
+    by("#sw-status").textContent = first ? "Виправте позначені поля." : "Дані пройшли перевірку. Звернення не надсилалося.";
+    first?.focus();
+  });
+});
+</script></body></html>

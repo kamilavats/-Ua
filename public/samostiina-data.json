@@ -1,0 +1,5 @@
+[
+  {"id":"suit","name":"Костюм оверсайз","category":"Костюми","materials":["Льон"],"price":3800,"image":"suit.webp","alt":"Теракотовий лляний костюм"},
+  {"id":"coat","name":"Пальто-кокон","category":"Пальта","materials":["Вовна","Кашемір"],"price":5400,"image":"coat.webp","alt":"Графітове пальто-кокон"},
+  {"id":"shirt","name":"Сорочка вільного крою","category":"Сорочки","materials":["Бавовна"],"price":2200,"image":"shirt.webp","alt":"Молочна бавовняна сорочка"}
+]
