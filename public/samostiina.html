@@ -157,7 +157,7 @@ function validateContact({name,email,phone,message,consent}) {
   }
   filters.addEventListener("input", renderProducts);
   filters.addEventListener("submit", event => event.preventDefault());
-  filters.addEventListener("reset", () => queueMicrotask(renderProducts));
+  filters.addEventListener("reset", () => requestAnimationFrame(renderProducts));
   by("#sw-delivery").addEventListener("change", renderCart);
   by("#sw-gift").addEventListener("change", renderCart);
   by("#sw-retry").addEventListener("click", loadProducts);
