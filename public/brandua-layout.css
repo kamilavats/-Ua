@@ -111,3 +111,76 @@ main .eyebrow { letter-spacing: .105em; }
   #collection-gallery .section-heading > p:last-child, #catalog .section-heading > p:last-child { padding-bottom: .9em; }
   .brand-order-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+:root {
+  --brand-stitch-ink: #d48b5e82;
+  --brand-stitch-faint: #d48b5e12;
+  --brand-stitch-row:
+    conic-gradient(from 45deg at 50% 50%, transparent 25%, var(--brand-stitch-ink) 0 50%, transparent 0 75%, var(--brand-stitch-ink) 0)
+    center top / 12px 6px repeat-x;
+}
+
+:root[data-theme="dark"] {
+  --brand-stitch-ink: #d48b5e7a;
+  --brand-stitch-faint: #d48b5e19;
+}
+
+#catalog, .brand-story-spread, #services, #delivery, #contacts {
+  background-image: radial-gradient(ellipse at top right, var(--brand-stitch-faint), transparent 59%);
+}
+
+#collection-gallery > .section-heading, #catalog .section-heading,
+#about blockquote, #delivery .section-heading, #feedback .section-heading {
+  position: relative;
+}
+
+#collection-gallery > .section-heading::after, #catalog .section-heading::after,
+#delivery .section-heading::after, #feedback .section-heading::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -3px 0;
+  width: 72px;
+  height: 6px;
+  background: var(--brand-stitch-row);
+  pointer-events: none;
+}
+
+#about blockquote::after {
+  content: "";
+  position: absolute;
+  inset: .55rem .65rem auto auto;
+  width: 36px;
+  height: 6px;
+  background: var(--brand-stitch-row);
+  opacity: .65;
+  pointer-events: none;
+}
+
+#feedback { position: relative; isolation: isolate; }
+#feedback::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 96% 72%, var(--brand-stitch-faint), transparent 65%),
+    radial-gradient(circle, var(--brand-stitch-faint) 1px, transparent 1.25px) 0 0 / 8px 8px;
+  mask-image: linear-gradient(90deg, transparent 15%, #000);
+  pointer-events: none;
+}
+
+@media (min-width: 1060px) {
+  #feedback::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0 auto;
+    width: min(33%, 27rem);
+    height: min(85%, 33rem);
+    background: url("assets/gallery/campaign.webp") right bottom / auto 147% no-repeat;
+    mask-image: radial-gradient(ellipse at 93% 79%, #000 8%, #0008 39%, transparent 74%);
+    opacity: .58;
+    pointer-events: none;
+  }
+  :root[data-theme="dark"] #feedback::after { opacity: .33; }
+}
