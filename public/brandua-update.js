@@ -8,7 +8,7 @@
       const {topic, message} = inquiryForm.elements;
       if (message.value.trim()) return;
       topic.value = 'product';
-      message.value = `Вітаю! Цікавить ${link.dataset.lookInquiry}. Підкажіть, будь ласка, чи планується випуск і яка буде ціна?`;
+      message.value = `Вітаю! Цікавить ${link.dataset.lookInquiry}. Підкажіть, будь ласка, чи планується випуск і коли можна буде уточнити ціну та розміри?`;
       message.dispatchEvent(new Event('input', {bubbles: true}));
     });
   });
@@ -84,6 +84,15 @@
   const form = document.querySelector('#partner-form');
   const status = document.getElementById('partner-status');
   const submit = form.querySelector('button[type="submit"]');
+  document.querySelectorAll('[data-partner-topic]').forEach(link => {
+    link.addEventListener('click', () => {
+      const field = form.elements.namedItem('message');
+      if (!field.value.trim()) {
+        field.value = `Цікавить напрям: ${link.dataset.partnerTopic}.\n\nМоя пропозиція: `;
+        field.dispatchEvent(new Event('input', {bubbles: true}));
+      }
+    });
+  });
   const rules = {
     name: [v => v.length >= 2 && v.length <= 70, 'Вкажіть ім’я від 2 до 70 символів.'],
     company: [v => v.length >= 2 && v.length <= 120, 'Вкажіть назву компанії від 2 до 120 символів.'],
@@ -109,6 +118,7 @@
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (submit.disabled) return;
     const invalid = Object.keys(rules).map(name => form.elements.namedItem(name)).filter(field => !validate(field));
     if (invalid.length) {
       setStatus('error', 'Перевірте позначені поля.');

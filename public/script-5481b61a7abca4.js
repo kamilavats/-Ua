@@ -14,11 +14,13 @@ $('searchToggle').addEventListener('click', () => { if (toggle($('searchToggle')
 $('cartToggle').addEventListener('click', () => toggle($('cartToggle'), $('cartPanel')));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { for (const [b,p] of [['menuToggle','mobileMenu'],['searchToggle','searchPanel'],['cartToggle','cartPanel']]) { if (!$(p).hidden) { toggle($(b),$(p)); $(b).focus(); } } document.querySelectorAll('details[open]').forEach(d => d.open=false); } });
 $('mobileMenu').addEventListener('click', e => { if (e.target.closest('a')) toggle($('menuToggle'), $('mobileMenu')); });
-const products = [...document.querySelectorAll('#products article')];
+const products = [...document.querySelectorAll('#catalog article[data-name]')];
+const conceptGroup = document.querySelector('.brand-editorial[aria-labelledby="catalog-new"]');
 function search(value) {
   const q = value.trim().toLocaleLowerCase('uk');
   let count = 0;
   products.forEach(p => { p.hidden = !(`${p.dataset.name} ${p.dataset.category}`.toLocaleLowerCase('uk').includes(q)); if (!p.hidden) count++; });
+  if (conceptGroup) conceptGroup.hidden = !conceptGroup.querySelector('article:not([hidden])');
   $('searchStatus').hidden = !q; $('searchStatus').textContent = `Знайдено товарів: ${count}`; $('resetSearch').hidden = !q;
 }
 $('searchForm').addEventListener('submit', e => { e.preventDefault(); search($('search').value); $('catalog').scrollIntoView(); });

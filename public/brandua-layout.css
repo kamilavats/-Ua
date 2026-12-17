@@ -184,3 +184,14 @@ main .eyebrow { letter-spacing: .105em; }
   }
   :root[data-theme="dark"] #feedback::after { opacity: .33; }
 }
+.brand-card-link { display: inline-block; margin-top: .75rem; color: var(--brand-link); text-decoration: underline; text-underline-offset: .2em; }
+.brand-look-body .brand-look-price { margin: auto 0 .7rem; color: var(--brand-text); }
+.brand-look-price strong { font: 700 1.2rem var(--brand-display); }
+.brand-look-price span { margin-inline-start: .4rem; color: var(--brand-muted); font-size: .84rem; }
+.brand-look-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.brand-look-actions .button { margin-top: 0; }
+.brand-gallery-detail { overflow: hidden; }
+.brand-gallery-detail--embroidery img { transform: scale(1.65); transform-origin: 54% 52%; }
+.brand-gallery-detail--tools img { transform: scale(1.72); transform-origin: 13% 72%; }
+.brand-gallery-detail--tailoring img { transform: scale(1.7); transform-origin: 31% 44%; }
+#partner-form { scroll-margin-top: 8rem; }
