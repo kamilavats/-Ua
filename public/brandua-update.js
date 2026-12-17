@@ -2,6 +2,16 @@
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  const inquiryForm = document.querySelector('#feedback-form');
+  document.querySelectorAll('[data-look-inquiry]').forEach(link => {
+    link.addEventListener('click', () => {
+      const {topic, message} = inquiryForm.elements;
+      if (message.value.trim()) return;
+      topic.value = 'product';
+      message.value = `Вітаю! Цікавить ${link.dataset.lookInquiry}. Підкажіть, будь ласка, чи планується випуск і яка буде ціна?`;
+      message.dispatchEvent(new Event('input', {bubbles: true}));
+    });
+  });
   const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
   const themeButton = document.querySelector('#brand-theme');

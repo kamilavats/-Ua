@@ -52,16 +52,21 @@
   </header>
   <main id="main"><nav data-audience="buyer" aria-label="Додаткові функції" class="course-nav shell px-4 md:px-6"><a href="#feedback">Звернення</a><a href="#collection-gallery">Галерея</a><a href="#estimate">Кошторис</a></nav>
 <section data-audience="partner" hidden id="partnership" class="brand-partner-intro py-14 md:py-20" aria-labelledby="partnership-title">
-  <div class="shell px-4 md:px-6">
-    <p class="eyebrow">Партнерство</p><h1 class="font-display font-bold" id="partnership-title">Співпраця з БрендUa</h1>
-    <p class="text-muted">Напрями, формат і умови співпраці — [ЗАПОВНИТИ].</p>
-    <a class="button primary" href="#partner-form">Стати партнером</a>
+  <div class="shell px-4 md:px-6 brand-partner-split">
+    <div><p class="eyebrow">Партнерство</p>
+      <h1 class="font-display font-bold" id="partnership-title">Співпраця з БрендUa</h1>
+      <p class="text-muted">Підбираєте український одяг для магазину, працюєте з текстилем або маєте ідею спільного проєкту? Розкажіть, який формат співпраці вас цікавить.</p>
+      <a class="button primary" href="#partner-form">Стати партнером</a>
+    </div>
+    <img class="brand-photo" src="assets/gallery/atelier.webp" alt="Робота з тканиною у майстерні" width="1080" height="720" loading="lazy">
   </div>
 </section>
 <section data-audience="partner" hidden id="partners" class="shell px-4 md:px-6 py-14" aria-labelledby="partners-title">
-  <div class="section-heading"><h2 id="partners-title">Наші партнери</h2></div>
-  <div class="brand-grid">
-    <article class="brand-panel"><div class="brand-placeholder">Логотип партнера [ЗАПОВНИТИ]</div><h3 class="brand-block">Назва партнера [ЗАПОВНИТИ]</h3><p>Посилання — [ЗАПОВНИТИ]</p></article>
+  <div class="section-heading"><h2 id="partners-title">Партнерство з БрендUa</h2><p>З ким відкриті до розмови.</p></div>
+  <div class="brand-grid brand-collaboration">
+    <article class="brand-panel"><h3>Магазини й шоуруми</h3><p>Розкажіть про свій асортимент, місто та формат продажу. Почати можна зі спільної добірки виробів.</p></article>
+    <article class="brand-panel"><h3>Майстерні та постачальники</h3><p>Запропонуйте тканину, фурнітуру чи виробничу послугу. Додайте опис, посилання на зразки та доступні обсяги.</p></article>
+    <article class="brand-panel"><h3>Автори спільних проєктів</h3><p>Опишіть ідею зйомки, події чи капсульної колекції, її аудиторію та бажані терміни.</p></article>
   </div>
 </section>
 <section data-audience="partner" hidden class="shell px-4 md:px-6 py-14" aria-labelledby="partner-title">
@@ -80,7 +85,7 @@
     <small class="brand-inline-error" id="partner-error-message"></small>
     <label class="course-consent"><input type="checkbox" name="consent" value="yes" aria-describedby="partner-error-consent" required> Погоджуюся на обробку даних для розгляду заявки.</label>
     <small class="brand-inline-error" id="partner-error-consent"></small>
-    <p class="text-muted">Політика обробки даних — [ЗАПОВНИТИ].</p>
+    <p class="text-muted">Це навчальна форма. Для перевірки використовуйте умовні контактні дані.</p>
     <p class="course-note text-muted" id="partner-mode-note">Демонстраційний режим. Дані залишаються у браузері.</p>
     <button type="submit" class="button primary">Надіслати заявку</button>
     <p id="partner-status" class="brand-status" role="status" aria-live="polite"></p>
@@ -95,8 +100,8 @@
           <div class="flex flex-col sm:flex-row gap-3 mb-8"><a class="button primary w-full sm:w-auto" href="#calculator">Підібрати мій розмір</a><a class="button outline w-full sm:w-auto" href="#catalog">Переглянути колекцію</a></div>
           <div class="grid grid-cols-3 gap-3 border-t border-line pt-5">
             <div class="hero-stat brand-stat"><strong class="stat" data-count="3"><span class="sr-only">3</span><span aria-hidden="true">3</span></strong><p class="text-xs sm:text-sm text-muted">Вироби з цінами в демокаталозі</p></div>
-            <div class="hero-stat brand-stat"><strong class="stat">[ЗАПОВНИТИ]</strong><p class="text-xs sm:text-sm text-muted">Вартість обміну</p></div>
-            <div class="hero-stat brand-stat"><strong class="stat">[ЗАПОВНИТИ]</strong><p class="text-xs sm:text-sm text-muted">Термін доставки</p></div>
+            <div class="hero-stat brand-stat"><strong class="stat" data-count="6"><span class="sr-only">6</span><span aria-hidden="true">6</span></strong><p class="text-xs sm:text-sm text-muted">Матеріалів у галереї</p></div>
+            <div class="hero-stat brand-stat"><strong class="stat" data-count="3"><span class="sr-only">3</span><span aria-hidden="true">3</span></strong><p class="text-xs sm:text-sm text-muted">Концепти нової колекції</p></div>
           </div>
         </div>
         <figure class="hero-media relative overflow-hidden rounded-2xl lg:rounded-none mb-6 lg:mb-0" aria-label="Відеобанер із моделлю у вишитому костюмі"><video id="heroVideo" class="hero-video w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="assets/image-b167d3ff9d20d9.webp"><source src="assets/video-c28657e047ca2a.webm" type="video/webm"><source src="assets/video-412496b5def011.mp4" type="video/mp4"></video><button id="videoToggle" class="absolute bottom-3 right-3 button primary text-sm" type="button" aria-label="Відтворити відео">Відтворити</button></figure>
@@ -104,8 +109,8 @@
     </section>
     <section data-audience="buyer" class="shell px-4 md:px-6 py-14 md:py-20" aria-labelledby="benefitsTitle"><div class="section-heading"><p class="eyebrow" data-type-label><span class="sr-only">Чому обирають БрендUa</span><span class="brand-type-visual" aria-hidden="true">Чому обирають БрендUa</span></p><h2 id="benefitsTitle">Технології майбутнього для українського крафту</h2><p>Українська майстерність і точний цифровий підбір розміру.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <article class="brand-lift card p-6 md:p-8"><img src="assets/image-0af9a39c026da3.svg" alt="" width="48" height="48" loading="lazy"><h3 class="font-bold text-xl mt-5 mb-2">Помічник із підбору розміру</h3><p class="text-muted">Враховує індивідуальні параметри та бажану посадку, рекомендуючи розмір.</p></article>
-      <article class="brand-lift card p-6 md:p-8"><img src="assets/image-d79e4282373b87.svg" alt="" width="48" height="48" loading="lazy"><h3 class="font-bold text-xl mt-5 mb-2">Зроблено в Україні</h3><p class="text-muted">Походження виробів і відомості про виробництво — [ЗАПОВНИТИ].</p></article>
-      <article class="brand-lift card p-6 md:p-8"><img src="assets/image-6d3c6f00a25221.svg" alt="" width="48" height="48" loading="lazy"><h3 class="font-bold text-xl mt-5 mb-2">Обмін розміру</h3><p class="text-muted">Умови обміну розміру — [ЗАПОВНИТИ].</p></article>
+      <article class="brand-lift card p-6 md:p-8"><img src="assets/image-d79e4282373b87.svg" alt="" width="48" height="48" loading="lazy"><h3 class="font-bold text-xl mt-5 mb-2">Зроблено в Україні</h3><p class="text-muted">Льон, вовна й бавовна формують основу навчальної колекції. У галереї можна роздивитися фактури й деталі.</p></article>
+      <article class="brand-lift card p-6 md:p-8"><img src="assets/image-6d3c6f00a25221.svg" alt="" width="48" height="48" loading="lazy"><h3 class="font-bold text-xl mt-5 mb-2">Обмін розміру</h3><p class="text-muted">Перед замовленням звірте мірки з карткою виробу та уточніть умови обміну.</p></article>
     </div></section>
     <section data-audience="buyer" id="calculator" class="shell px-4 md:px-6 pb-14"><div class="bg-ink text-white rounded-2xl p-5 md:p-10 lg:p-14"><h2 class="font-display text-3xl md:text-4xl font-bold mb-3">Калькулятор персонального підбору розміру</h2><p class="text-slate-300 mb-6">Введіть базові параметри для демонстраційної рекомендації.</p><form id="sizeForm"><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><label>Ваш зріст (см)<input class="field mt-2" id="height" type="number" min="100" max="230" value="172" required></label><label>Ваша вага (кг)<input class="field mt-2" id="weight" type="number" min="25" max="200" value="64" required></label><label>Бажана посадка<select class="field mt-2" id="fit"><option value="regular">Класична</option><option value="oversized" selected>Вільна</option><option value="slim">Приталена</option></select></label></div><button class="button accent mt-5 w-full md:w-auto" type="submit">Розрахувати мій розмір ШІ</button></form><output id="sizeResult" class="block mt-5 text-lg" aria-live="polite"></output></div></section>
     <section data-audience="buyer" id="catalog" class="bg-cloud py-14 md:py-20"><div class="shell px-4 md:px-6"><div class="section-heading"><p class="eyebrow" data-type-label><span class="sr-only">Колекція 2026</span><span class="brand-type-visual" aria-hidden="true">Колекція 2026</span></p><h2>Бестселери авторського пошиття</h2><p>Обирайте речі, адаптовані до вашого розмірного профілю. Наявні ціни в навчальному каталозі демонстраційні.</p></div><p id="searchStatus" role="status" class="text-muted mb-4" hidden></p><div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -139,32 +144,49 @@
   </div>
   <button class="product-flip-toggle" type="button" aria-controls="details-cotton-shirt" aria-expanded="false"><span>Деталі товару</span></button>
 </div><div class="p-5"><p class="eyebrow">Сорочки та блузи</p><h3 class="font-bold text-xl my-2">Сорочка вільного крою з бавовни</h3><p class="text-muted mb-4">Молочний · натуральна бавовна</p><strong class="text-2xl">2 200 грн</strong><button class="button primary w-full mt-4 add-cart" type="button" data-price="2200">Додати в кошик</button></div></article>
-    </div><button id="resetSearch" hidden type="button" class="button outline mt-5">Показати всі товари</button><div class="brand-block" aria-labelledby="catalog-new">
-  <h3 class="font-display" id="catalog-new">Поповнення колекції</h3>
-  <div class="brand-grid brand-block">
-    <article class="brand-panel"><div class="brand-placeholder">Фото виробу [ЗАПОВНИТИ]</div>
-      <h3 class="brand-block">[ЗАПОВНИТИ] · Виріб 1</h3><p>Опис — [ЗАПОВНИТИ]</p>
-      <dl><dt>Матеріал</dt><dd>[ЗАПОВНИТИ]</dd><dt>Розміри</dt><dd>[ЗАПОВНИТИ]</dd><dt>Ціна</dt><dd>[ЗАПОВНИТИ]</dd></dl>
-    </article>
-    <article class="brand-panel"><div class="brand-placeholder">Фото виробу [ЗАПОВНИТИ]</div>
-      <h3 class="brand-block">[ЗАПОВНИТИ] · Виріб 2</h3><p>Опис — [ЗАПОВНИТИ]</p>
-      <dl><dt>Матеріал</dt><dd>[ЗАПОВНИТИ]</dd><dt>Розміри</dt><dd>[ЗАПОВНИТИ]</dd><dt>Ціна</dt><dd>[ЗАПОВНИТИ]</dd></dl>
-    </article>
-    <article class="brand-panel"><div class="brand-placeholder">Фото виробу [ЗАПОВНИТИ]</div>
-      <h3 class="brand-block">[ЗАПОВНИТИ] · Виріб 3</h3><p>Опис — [ЗАПОВНИТИ]</p>
-      <dl><dt>Матеріал</dt><dd>[ЗАПОВНИТИ]</dd><dt>Розміри</dt><dd>[ЗАПОВНИТИ]</dd><dt>Ціна</dt><dd>[ЗАПОВНИТИ]</dd></dl>
-    </article>
-</div></div></div></section>
+    </div><button id="resetSearch" hidden type="button" class="button outline mt-5">Показати всі товари</button><div class="brand-editorial" aria-labelledby="catalog-new">
+  <div class="brand-editorial-head"><h3 class="font-display" id="catalog-new">Наступна колекція</h3>
+    <p>Три концепти в палітрі БрендUa. Зображення ілюстративні, ціна й наявність ще не оголошені.</p></div>
+  <div class="brand-grid brand-look-grid"><article class="brand-look-card">
+<img class="brand-look-photo" src="./lookbook-vest.jpg" width="512" height="1024" loading="lazy" alt="Графітовий жилет · ілюстрація концепту">
+  <div class="brand-look-body">
+    <h4 class="font-display">Жилет «Графіт»</h4>
+    <p>Прямий силует, виразна лінія плеча й ґудзики в тон. Для багатошарового образу із сорочкою або на тонкий трикотаж.</p>
+    <dl class="brand-look-spec"><div><dt>Матеріал концепту</dt><dd>Вовняна костюмна тканина</dd></div><div><dt>Задуманий ряд</dt><dd>S–XL</dd></div></dl>
+    <a href="#feedback" data-look-inquiry="Жилет «Графіт»" class="button outline">Запитати про виріб</a>
+  </div>
+</article>
+<article class="brand-look-card">
+<img class="brand-look-photo" src="./lookbook-skirt.jpg" width="512" height="1024" loading="lazy" alt="Світла спідниця міді · ілюстрація концепту">
+  <div class="brand-look-body">
+    <h4 class="font-display">Спідниця міді «Овес»</h4>
+    <p>А-силует, гладкий пояс і довжина міді. Поєднується з молочною сорочкою та жакетом.</p>
+    <dl class="brand-look-spec"><div><dt>Матеріал концепту</dt><dd>Лляна тканина</dd></div><div><dt>Задуманий ряд</dt><dd>XS–L</dd></div></dl>
+    <a href="#feedback" data-look-inquiry="Спідниця міді «Овес»" class="button outline">Запитати про виріб</a>
+  </div>
+</article>
+<article class="brand-look-card">
+<img class="brand-look-photo" src="./lookbook-overshirt.jpg" width="512" height="1024" loading="lazy" alt="Теракотова сорочка-жакет · ілюстрація концепту">
+  <div class="brand-look-body">
+    <h4 class="font-display">Сорочка-жакет «Теракота»</h4>
+    <p>Вільний крій, відкладний комір і виразна фактура. Можна носити самостійно або як легкий верхній шар.</p>
+    <dl class="brand-look-spec"><div><dt>Матеріал концепту</dt><dd>Фактурна бавовняна тканина</dd></div><div><dt>Задуманий ряд</dt><dd>S–XL</dd></div></dl>
+    <a href="#feedback" data-look-inquiry="Сорочка-жакет «Теракота»" class="button outline">Запитати про виріб</a>
+  </div>
+</article></div>
+</div></div></section>
     <section id="about" class="shell grid grid-cols-1 lg:grid-cols-2 gap-10 items-center px-4 md:px-6 py-14 md:py-20"><div><p class="eyebrow" data-type-label><span class="sr-only">Історія створення</span><span class="brand-type-visual" aria-hidden="true">Історія створення</span></p><h2 class="font-display font-bold text-3xl md:text-4xl my-4">«БрендUa» — мода, що поважає ваш час</h2><p class="text-muted">Ми об’єднали крафтову майстерність українських швачок, натуральні матеріали та розумний помічника з підбору розміру. Мода має дарувати впевненість у кожній деталі.</p><blockquote class="border-l-4 border-clay bg-cloud p-5 mt-5 italic">Купувати український одяг онлайн має бути впевнено та радісно.</blockquote></div><img class="atelier-photo rounded-2xl shadow-md" src="assets/image-7af327269718f2.webp" alt="Майстриня працює з лляною тканиною та вишивкою в швейній майстерні" width="1080" height="720" loading="lazy" decoding="async"></section><div class="shell px-4 md:px-6 pb-14">
   <div class="brand-grid"><figure><img class="brand-photo" loading="lazy" width="1080" height="720" src="assets/gallery/campaign.webp" alt="Образ із колекції на тлі соняшників"><figcaption>Образ із колекції</figcaption></figure>
   <figure><img class="brand-photo" loading="lazy" width="1080" height="720" src="assets/gallery/suit.webp" alt="Лляний костюм"><figcaption>Деталі колекції</figcaption></figure>
-  <figure><div class="brand-placeholder">Фото команди або процесу [ЗАПОВНИТИ]</div></figure></div>
-  <div class="brand-panel brand-block"><h3 class="font-display">Історія бренду й матеріали</h3>
-    <p>Заснування бренду, команда й підхід до створення колекцій — [ЗАПОВНИТИ].</p>
-    <dl class="brand-grid brand-block">
-      <div><dt>Склад тканин</dt><dd>[ЗАПОВНИТИ]</dd></div><div><dt>Властивості</dt><dd>[ЗАПОВНИТИ]</dd></div>
-      <div><dt>Догляд</dt><dd>[ЗАПОВНИТИ]</dd></div><div><dt>Чому обрали ці тканини</dt><dd>[ЗАПОВНИТИ]</dd></div>
-    </dl>
+  <figure><img class="brand-photo" loading="lazy" width="1080" height="720" src="assets/gallery/atelier.webp" alt="Тканина й швейні інструменти у майстерні"><figcaption>Робота з матеріалами</figcaption></figure></div>
+  <div class="brand-materials brand-block">
+    <div class="brand-editorial-head"><h3 class="font-display">Тканини й догляд</h3><p>Колекція починається з трьох матеріалів: льону для легких силуетів, вовни для верхнього одягу та бавовни для повсякденних речей.</p></div>
+    <div class="brand-grid">
+      <article class="brand-panel"><h4>Льон</h4><p>Підходить для речей із вільною посадкою. Природні заломи підкреслюють фактуру тканини.</p></article>
+      <article class="brand-panel"><h4>Вовна</h4><p>Додає верхньому одягу об’єму й виразності. Для пальта насамперед перевіряйте рекомендації щодо чищення на етикетці.</p></article>
+      <article class="brand-panel"><h4>Бавовна</h4><p>Підходить для базових сорочок. Температуру прання й спосіб сушіння обирайте за етикеткою виробу.</p></article>
+    </div>
+    <p class="brand-gallery-note">Процентний склад і правила догляду залежать від виробу та зазначаються на його етикетці.</p>
   </div>
 </div>
     <!-- Services: buying assistance and delivery -->
@@ -223,16 +245,17 @@
 
 <section id="delivery" data-audience="buyer" class="bg-cloud py-14 md:py-20" aria-labelledby="delivery-title">
   <div class="shell px-4 md:px-6">
-    <div class="section-heading"><h2 id="delivery-title">Доставка та обмін</h2></div>
-    <div class="brand-grid">
-      <article class="brand-panel"><h3>Доставка</h3><dl><dt>Способи</dt><dd>[ЗАПОВНИТИ]</dd><dt>Терміни й тарифи</dt><dd>[ЗАПОВНИТИ]</dd></dl></article>
-      <article class="brand-panel"><h3>Оплата</h3><p>Доступні способи й порядок оплати — [ЗАПОВНИТИ].</p></article>
-      <article class="brand-panel"><h3>Обмін і повернення</h3><dl><dt>Умови й терміни</dt><dd>[ЗАПОВНИТИ]</dd><dt>Куди звернутися</dt><dd>[ЗАПОВНИТИ]</dd></dl></article>
+    <div class="section-heading"><h2 id="delivery-title">Доставка та обмін</h2><p>Що уточнити, перш ніж підтвердити замовлення.</p></div>
+    <div class="brand-grid brand-delivery-grid">
+      <article class="brand-panel"><h3>Доставка</h3><p>У кошторисі можна порівняти самовивіз, доставку до відділення й кур’єра. Актуальну доступність, вартість і термін уточнюйте для свого міста.</p></article>
+      <article class="brand-panel"><h3>Оплата</h3><p>Перед оплатою уточніть доступний спосіб і підсумок із доставкою. Кошторис показує орієнтовну суму за демонстраційними тарифами.</p></article>
+      <article class="brand-panel"><h3>Обмін і повернення</h3><p>У зверненні вкажіть виріб, розмір і причину обміну або повернення. До відправлення уточніть терміни, адресу й порядок оформлення.</p></article>
     </div>
+    <a href="#feedback" class="button outline mt-5">Поставити запитання</a>
   </div>
 </section>
 </main>
-  <footer id="site-footer" class="bg-ink text-white py-12"><div class="shell px-4 md:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"><div><h2 class="font-display font-bold text-2xl">Бренд<span class="text-clay">Ua</span></h2><p class="text-slate-300 mt-3">Локальна авторська мода з цифровим підбором розміру. Виготовлено в Україні.</p></div><div><h2 class="font-bold text-lg mb-3">Каталог</h2><ul class="grid gap-3 text-slate-300"><li><a href="#catalog" data-filter="Костюми">Костюми</a></li><li><a href="#catalog" data-filter="Пальта">Пальта</a></li><li><a href="#catalog" data-filter="Сорочки">Сорочки</a></li></ul></div><div><h2 class="font-bold text-lg mb-3">Клієнтам</h2><ul class="grid gap-3 text-slate-300"><li><a href="#calculator">Помічник із розміру</a></li><li>Способи доставки — [ЗАПОВНИТИ]</li><li>Умови обміну розміру</li><li>Київ / Львів, Україна</li></ul></div><div><h2 class="font-bold text-lg mb-3">Будьте в курсі</h2><form id="subscribeForm"><label for="email" class="text-slate-300">Електронна пошта</label><input class="field mt-2" type="email" id="email" required placeholder="name@example.com"><button type="submit" class="button accent w-full mt-3">Підписатися</button><p id="subscribeStatus" role="status" class="mt-2 text-sm"></p></form></div></div><div class="shell px-4 md:px-6 mt-10 pt-5 border-t border-slate-600 text-sm text-slate-300">© 2026 БрендUa. Студентський проєкт НУ «Львівська політехніка».</div></footer>
+  <footer id="site-footer" class="bg-ink text-white py-12"><div class="shell px-4 md:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"><div><h2 class="font-display font-bold text-2xl">Бренд<span class="text-clay">Ua</span></h2><p class="text-slate-300 mt-3">Локальна авторська мода з цифровим підбором розміру. Виготовлено в Україні.</p></div><div><h2 class="font-bold text-lg mb-3">Каталог</h2><ul class="grid gap-3 text-slate-300"><li><a href="#catalog" data-filter="Костюми">Костюми</a></li><li><a href="#catalog" data-filter="Пальта">Пальта</a></li><li><a href="#catalog" data-filter="Сорочки">Сорочки</a></li></ul></div><div><h2 class="font-bold text-lg mb-3">Клієнтам</h2><ul class="grid gap-3 text-slate-300"><li><a href="#calculator">Помічник із розміру</a></li><li>Доставка та оплата</li><li>Умови обміну розміру</li><li>Київ / Львів, Україна</li></ul></div><div><h2 class="font-bold text-lg mb-3">Будьте в курсі</h2><form id="subscribeForm"><label for="email" class="text-slate-300">Електронна пошта</label><input class="field mt-2" type="email" id="email" required placeholder="name@example.com"><button type="submit" class="button accent w-full mt-3">Підписатися</button><p id="subscribeStatus" role="status" class="mt-2 text-sm"></p></form></div></div><div class="shell px-4 md:px-6 mt-10 pt-5 border-t border-slate-600 text-sm text-slate-300">© 2026 БрендUa. Студентський проєкт НУ «Львівська політехніка».</div></footer>
 <script defer src="script-5481b61a7abca4.js"></script>
 <script defer src="script-83335a492a99f9.js"></script>
 <script defer src="script-c505a86299dbc3.js"></script>
